@@ -1,0 +1,35 @@
+name: Offline preview bug
+description: Report an ordinary bug with a fictional example only.
+title: "[Preview] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Everyone with repository access can read this report. It may become public later.
+        For security issues or uncertainty, stop here and consult [SECURITY.md](https://github.com/Iro-engin/paw/blob/main/SECURITY.md).
+        Omit credentials, real data, usernames, paths, logs, screenshots and attachments.
+  - type: input
+    id: environment
+    attributes:
+      label: Preview revision, OS and Python version
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Minimal steps using fictional data
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Before submitting
+      options:
+        - label: This is an ordinary bug with no sensitive or identifying information.
+          required: true

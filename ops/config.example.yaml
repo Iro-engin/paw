@@ -1,0 +1,76 @@
+# Offline demo first. Replace the login and repository in a private copy.
+# Confirm base, intake_label and test for the disposable repository.
+starter: true
+me: example-user
+actions:
+  commit_branch: approval
+  create_pr: approval
+  ready_pr: approval
+  merge_pr: approval
+  comment_pr: approval
+  review_pr: approval
+  approve_pr: approval
+  create_issue: approval
+  close_issue: approval
+  comment_issue: approval
+  close_pr: approval
+  rerun_run: approval
+task_queue:
+  max_concurrent: 1
+  lease_seconds: 1800
+execution:
+  monthly_budget_microusd: 0
+  backends:
+    local: {slots: 1}
+repos:
+  example-org/example-repo:
+    base: main
+    intake: assigned
+    intake_label: paw-ready
+    max_active: 1
+    standing_approvals: []
+    openai_short_tasks: false
+    allow_offhost_execution: false
+    review: {passes: 1, block_on_all_findings: true}
+    repair: {max_retries: 3}
+    test: [python3, -m, pytest]
+
+    # Optional reference settings only.
+    # Configure only the features this repository uses.
+    # urgent: [21]
+    # priority: [22]
+    # parents: {20: [21, 22]}
+    # roles:
+    #   perf: {issues: [21], spec: paw-perf, impl: paw-perf}
+    # triage:
+    #   auto: true
+    #   review_paths: [config/production/]
+    # local_checks:
+    #   checks:
+    #     - name: lint
+    #       paths: ["src/**"]
+    #       cmd: [make, lint]
+    # local_ci:
+    #   check: pull-request-ci
+    #   cmd: [./scripts/run-local-ci]
+    # ci_repro:
+    #   pull-request-ci: local_ci
+    # post_merge_check:
+    #   workflow: Verify base branch
+    #   auto_revert: false
+    # Migration directories use paths relative to the repository.
+    # migration_dirs: [db/migrations]
+    # dev_verify:
+    #   api: https://api.example.invalid
+    #   web: https://app.example.invalid
+    #   session: example-dev
+    #   token_check_path: /api/me
+    #   probe_path: /dashboard
+    #   deploy_paths: [src/]
+    #   smoke: scripts/smoke.sh
+
+# Optional notification intake. Use independent, locally signed-in browser sessions.
+# teams:
+#   session: example-teams
+# outlook:
+#   session: example-outlook

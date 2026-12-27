@@ -1,0 +1,26 @@
+.venv/
+__pycache__/
+*.db
+*.db-wal
+*.db-shm
+.env
+secrets/
+captures/
+.pytest_cache/
+
+# Keep local PAW state and installation products out of source archives.
+.paw/
+/config.yaml
+/executions/
+*.db-journal
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.log
+.env.*
+!.env.example
+node_modules/
+/dist/
+/build/
+*.egg-info/

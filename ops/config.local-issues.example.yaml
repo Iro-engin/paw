@@ -1,0 +1,36 @@
+# Offline demo first. Replace the login and repository in a private copy.
+# Confirm base, intake_label and test for the disposable repository.
+starter: true
+me: example-user
+actions:
+  commit_branch: approval
+  create_pr: approval
+  ready_pr: approval
+  merge_pr: approval
+  comment_pr: approval
+  review_pr: approval
+  approve_pr: approval
+  create_issue: approval
+  close_issue: approval
+  comment_issue: approval
+  close_pr: approval
+  rerun_run: approval
+task_queue:
+  max_concurrent: 1
+  lease_seconds: 1800
+execution:
+  monthly_budget_microusd: 0
+  backends:
+    local: {slots: 1}
+repos:
+  example-org/example-repo:
+    base: main
+    intake: open
+    intake_label: paw-ready
+    max_active: 1
+    standing_approvals: []
+    openai_short_tasks: false
+    allow_offhost_execution: false
+    review: {passes: 1, block_on_all_findings: true}
+    repair: {max_retries: 3}
+    test: [python3, -m, pytest]
