@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Everyone with repository access can read this report. It may become public later.
+        This report is public. Anyone can read your submission and comments.
         For security issues or uncertainty, stop here and consult [SECURITY.md](https://github.com/Iro-engin/paw/blob/main/SECURITY.md).
         Omit credentials, real data, usernames, paths, logs, screenshots and attachments.
   - type: input

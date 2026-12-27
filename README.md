@@ -1,6 +1,6 @@
 # PAW offline source preview
 
-This private trial includes PAW's Python package, SQL migrations, two worker
+This offline preview includes PAW's Python package, SQL migrations, two worker
 extensions, example configurations and focused tests. Use only the offline
 commands below. Keep this preview separate from any working PAW installation.
 It has no worker setup scripts, provider credentials or Pi runtime.

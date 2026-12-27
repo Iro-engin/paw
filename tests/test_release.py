@@ -77,7 +77,7 @@ def test_reporting_channel():
     assert yaml.safe_load(read(".github/ISSUE_TEMPLATE/config.yml")) == {"blank_issues_enabled": False}
     fields = yaml.safe_load(read(".github/ISSUE_TEMPLATE/bug.yml"))["body"]
     warning = fields[0]["attributes"]["value"]
-    assert "SECURITY.md" in warning and "may become public" in warning
+    assert "SECURITY.md" in warning and "This report is public." in warning
     assert [f["id"] for f in fields[1:]] == ["environment", "steps", "result", "safety"]
     assert all(f["validations"]["required"] for f in fields[1:-1])
     assert fields[-1]["attributes"]["options"][0]["required"] is True
