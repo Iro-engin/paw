@@ -44,17 +44,16 @@ def test_differential_ci_policy():
     wf = yaml.safe_load(read(".github/workflows/worker-platform.yml"))
     assert wf.get("on", wf.get(True)) == {"pull_request": {"branches": ["main"]}}
     assert wf["permissions"] == {"contents": "read"}
-    assert set(wf["jobs"]) == {"mac-test", "task-queue"}
-    assert wf["jobs"]["mac-test"]["runs-on"] == "macos-latest"
-    assert wf["jobs"]["task-queue"]["strategy"]["matrix"]["os"] == [
-        "windows-latest", "ubuntu-latest"]
-    for job in wf["jobs"].values():
-        assert job["timeout-minutes"] <= 5 and "permissions" not in job
-        assert job["steps"][0]["with"]["persist-credentials"] is False
-        for step in job["steps"]:
-            if "uses" in step:
-                assert re.fullmatch(r"actions/(checkout|setup-python)@[a-f0-9]{40}", step["uses"])
-        assert "--require-hashes" in job["steps"][-2]["run"]
+    assert set(wf["jobs"]) == {"test"}
+    job = wf["jobs"]["test"]
+    assert job["name"] == "mac-ci/test"
+    assert job["runs-on"] == "ubuntu-latest" and "strategy" not in job
+    assert job["timeout-minutes"] <= 5 and "permissions" not in job
+    assert job["steps"][0]["with"]["persist-credentials"] is False
+    for step in job["steps"]:
+        if "uses" in step:
+            assert re.fullmatch(r"actions/(checkout|setup-python)@[a-f0-9]{40}", step["uses"])
+    assert "--require-hashes" in job["steps"][-2]["run"]
 
 
 def test_ci_pins_match_locked_wheels():

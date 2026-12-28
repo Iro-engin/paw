@@ -10,7 +10,7 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-# Only these tests have been designated for the Windows/Linux matrix.
+# Tests available for the optional portable selection.
 PORTABLE = {
     "tests/test_ci_diff.py", "tests/test_release.py", "tests/test_starter.py",
     "tests/test_paw_handoff_beginner.py", "tests/test_paw_handoff_unit_9_23.py",
