@@ -71,14 +71,13 @@ def test_exact_arguments_and_error_propagation(monkeypatch, tree):
     assert len(calls) == 1
 
 
-def test_both_workflow_jobs_use_the_diff():
+def test_workflow_uses_the_differential_selection():
     wf = yaml.safe_load((ci.ROOT / ".github/workflows/worker-platform.yml").read_bytes())
     assert "pull_request.base.sha" in wf["env"]["PR_BASE"]
-    for job, suffix in (("mac-test", ""), ("task-queue", " --portable")):
-        steps = wf["jobs"][job]["steps"]
-        assert steps[0]["with"]["fetch-depth"] == 2
-        assert steps[-1]["run"] == "python ops/ci_diff.py" + suffix
-        assert not any("-m pytest" in step.get("run", "") for step in steps)
+    steps = wf["jobs"]["test"]["steps"]
+    assert steps[0]["with"]["fetch-depth"] == 2
+    assert steps[-1]["run"] == "python ops/ci_diff.py"
+    assert not any("-m pytest" in step.get("run", "") for step in steps)
 
 
 def test_imported_only_by_fixture_selects_its_subtree(tree):

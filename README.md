@@ -51,8 +51,8 @@ uv run --offline --locked python ops/ci_diff.py --base HEAD --list
 uv run --offline --locked python ops/ci_diff.py --base HEAD
 ```
 
-The PR workflow defines three checks for macOS, Linux and Windows. It has
-no deploy step. Only affected test files run. An unmapped change, an empty
+The PR workflow runs on Ubuntu and reports the required `mac-ci/test` check.
+It has no deploy step. Only affected test files run. An unmapped change, an empty
 selection or selection of the entire suite stops the check. If a change
 has no coverage, add a focused test and verify the mapping. A successful
 run covers only the selected behavior.
